@@ -1,13 +1,28 @@
-import { redirect } from "next/navigation";
-import { createServerSupabase } from "@/lib/supabase-server";
+"use client";
 
-export default async function Home() {
-  const supabase = createServerSupabase();
-  const { data: { user } } = await supabase.auth.getUser();
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase-browser";
 
-  if (user) {
-    redirect("/dashboard");
-  } else {
-    redirect("/auth");
-  }
+export default function Home() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (user) {
+        router.replace("/dashboard");
+      } else {
+        router.replace("/auth");
+      }
+    });
+  }, [router]);
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-950">
+      <div className="animate-pulse text-amber-400 text-xl font-bold">
+        BewerbungsArena lädt...
+      </div>
+    </div>
+  );
 }

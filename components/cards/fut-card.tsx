@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { STAT_LABELS, getStatColor, getRatingTier } from "@/lib/utils";
+import type { CardStats } from "@/lib/types";
 
 interface FUTCardProps {
   name: string;
@@ -10,7 +11,7 @@ interface FUTCardProps {
   flag: string;
   badge: string;
   overall: number;
-  stats: Record<string, number>;
+  stats: CardStats;
   color1: string;
   color2: string;
   accent: string;
